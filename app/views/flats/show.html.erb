@@ -1,9 +1,22 @@
+<% if @flat.picture_url.present? %>
+  <%= image_tag @flat.picture_url, class: "img-fluid rounded mb-4", style: "width: 100%; max-height: 500px; object-fit: cover;" %>
+<% end %>
+
 <h1><%= @flat.name %></h1>
 
-<p><%= @flat.address %></p>
+<p>
+  <i class="fa-solid fa-location-dot"></i>
+  <%= @flat.address %>
+</p>
 <p><%= @flat.description %></p>
-<p><%= @flat.price_per_night %></p>
-<p><%= @flat.number_of_guests %></p>
+<p>
+  <i class="fa-solid fa-euro-sign"></i>
+  <%= @flat.price_per_night %> / night
+</p>
+<p>
+  <i class="fa-solid fa-user-group"></i>
+  <%= @flat.number_of_guests %> guests
+</p>
 
 <%= link_to "Edit flat", edit_flat_path(@flat), class: "btn btn-warning" %>
 
