@@ -1,0 +1,51 @@
+<h1 class="mb-4">All flats</h1>
+
+<form action="<%= flats_path %>" method="get" class="d-flex mb-4">
+  <input
+    type="text"
+    name="query"
+    value="<%= params[:query] %>"
+    class="form-control me-2"
+    placeholder="Search by flat name..."
+  >
+
+  <button type="submit" class="btn btn-primary">
+    Search
+  </button>
+</form>
+
+<div class="row">
+  <% @flats.each do |flat| %>
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><%= flat.name %></h5>
+
+          <p class="card-text text-muted">
+            <%= flat.address %>
+          </p>
+
+          <div class="d-flex gap-3 mb-3">
+            <span>
+              <i class="fa-solid fa-users"></i>
+              <%= flat.number_of_guests %>
+            </span>
+
+            <span>
+              <i class="fa-solid fa-euro-sign"></i>
+              <%= flat.price_per_night %> / night
+            </span>
+          </div>
+
+          <%= link_to "More info", flat_path(flat), class: "btn btn-outline-primary" %>
+
+          <%= link_to "Edit", edit_flat_path(flat), class: "btn btn-outline-warning" %>
+
+          <%= link_to "Delete",
+            flat_path(flat),
+            data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-outline-danger" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
